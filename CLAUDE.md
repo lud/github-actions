@@ -6,7 +6,7 @@ A repository of reusable GitHub Actions, primarily for Elixir projects.
 
 Each action lives in its own top-level directory (e.g. `mix-deps/`, `run-dialyzer/`).
 The following top-level directories are **not** actions and are ignored by the generator:
-`config`, `deps`, `lib`, `.github`, `_build`, `.git`.
+`config`, `deps`, `lib`, `_build`, and any directory whose name starts with a dot.
 
 ## Adding a new action
 
@@ -22,6 +22,9 @@ with:
   otp-version: "${{ steps.setup_beam.outputs.otp-version }}"
   elixir-version: "${{ steps.setup_beam.outputs.elixir-version }}"
 ```
+
+4. Add the directory to the `github-actions` entry's `directories` list in
+   `.github/dependabot.yml`, so Dependabot keeps the actions it uses up to date.
 
 ## Maintaining usage examples
 

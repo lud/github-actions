@@ -1,7 +1,7 @@
 defmodule GithubActions.RdmxGenerator do
   use Readmix.Generator
 
-  @ignored_dirs ~w[config deps lib .github _build .git]
+  @ignored_dirs ~w[config deps lib _build]
   @repo_slug "lud/github-actions"
 
   action(:list_actions, params: [])
@@ -15,7 +15,7 @@ defmodule GithubActions.RdmxGenerator do
       root
       |> File.ls!()
       |> Enum.filter(&File.dir?(Path.join(root, &1)))
-      |> Enum.reject(&(&1 in @ignored_dirs))
+      |> Enum.reject(&(&1 in @ignored_dirs or String.starts_with?(&1, ".")))
       |> Enum.sort()
 
     content =
@@ -109,7 +109,7 @@ defmodule GithubActions.RdmxGenerator do
           end
 
         default = spec["default"] || ""
-        description = spec["description"] || ""
+        description = String.trim(spec["description"] || "")
         ["| `", key, "` | ", required, " | ", default, " | ", description, " |\n"]
       end)
 

@@ -8,6 +8,11 @@ All notable changes to this project will be documented in this file.
 
 - Test actions and README generation (#9)
 
+### 📦 Dependencies
+
+- Bump actions/cache from 5 to 6 in /mix-deps (#7) – by dependabot[bot]
+- Bump actions/cache from 5 to 6 in /run-dialyzer (#8) – by dependabot[bot]
+
 ## [1.3.0] - 2026-12-03
 
 ### 🚀 Features

@@ -8,6 +8,7 @@ defmodule GithubActions.MixProject do
       elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      dialyzer: [plt_local_path: "_build/plts", plt_core_path: "_build/plts"],
       versioning: versioning()
     ]
   end
@@ -23,7 +24,8 @@ defmodule GithubActions.MixProject do
   defp deps do
     [
       {:readmix, "~> 0.7"},
-      {:yaml_elixir, "~> 2.0"}
+      {:yaml_elixir, "~> 2.0"},
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}
     ]
   end
 

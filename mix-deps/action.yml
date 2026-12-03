@@ -30,8 +30,10 @@ runs:
     - name: Normalize compile-envs for cache key
       id: cache-envs
       shell: bash
+      env:
+        COMPILE_ENVS: ${{ inputs.compile-envs }}
       run: |
-        normalized=$(echo '${{ inputs.compile-envs }}' | tr -s '[:space:]' '-' | sed 's/^-//;s/-$//')
+        normalized=$(echo "$COMPILE_ENVS" | tr -s '[:space:]' '-' | sed 's/^-//;s/-$//')
         echo "value=$normalized" >> "$GITHUB_OUTPUT"
 
     - name: Restore dependencies cache
@@ -56,12 +58,13 @@ runs:
 
     - name: Compile Dependencies
       shell: bash
+      env:
+        COMPILE_ENVS: ${{ inputs.compile-envs }}
       run: |
-        envs='${{ inputs.compile-envs }}'
-        if [ -z "$envs" ]; then
+        if [ -z "$COMPILE_ENVS" ]; then
           mix deps.compile
         else
-          for env in $envs; do
+          for env in $COMPILE_ENVS; do
             MIX_ENV="$env" mix deps.compile
           done
         fi

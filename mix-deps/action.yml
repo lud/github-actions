@@ -38,7 +38,7 @@ runs:
 
     - name: Restore dependencies cache
       id: restore-cache
-      uses: actions/cache/restore@v5
+      uses: actions/cache/restore@v6
       with:
         path: |
           deps
@@ -71,7 +71,7 @@ runs:
 
     - name: Save dependencies cache
       if: steps.restore-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v5
+      uses: actions/cache/save@v6
       with:
         path: |
           deps

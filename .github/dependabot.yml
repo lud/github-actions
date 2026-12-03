@@ -2,7 +2,9 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /mix-deps
+      - /run-dialyzer
     schedule:
       interval: weekly
 
